@@ -8,6 +8,16 @@ Windows desktop build of Streamix, the three-profile media app.
 - Windows runner configuration: `windows/`
 - Build helper: `windows/build_windows.ps1` (run from the full Flutter project)
 
+## Screenshots
+
+<p>
+  <img src="snippets/pc/pc-1.jpg" width="420" alt="PC screenshot 1" />
+  <img src="snippets/pc/pc-2.jpg" width="420" alt="PC screenshot 2" />
+  <img src="snippets/pc/pc-3.jpg" width="420" alt="PC screenshot 3" />
+  <img src="snippets/pc/pc-4.jpg" width="420" alt="PC screenshot 4" />
+  <img src="snippets/pc/pc-5.jpg" width="420" alt="PC screenshot 5" />
+</p>
+
 ## Requirements
 
 Visual Studio 2022 Build Tools with the **Desktop development with C++** workload
