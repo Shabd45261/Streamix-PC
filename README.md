@@ -3,6 +3,7 @@
 Windows desktop build of Streamix, the three-profile media app.
 
 - Full source: https://github.com/Shabd45261/Streamix
+- Installer: `StreamixSetup.exe` - installs to `%LOCALAPPDATA%\Streamix`, creates a desktop shortcut and starts the app.
 - Portable build: `Streamix-windows-latest.zip` - extract it and run `Streamix.exe`.
 - Windows runner configuration: `windows/`
 - Build helper: `windows/build_windows.ps1` (run from the full Flutter project)
