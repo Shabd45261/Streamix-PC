@@ -2,7 +2,7 @@ Unicode true
 !include "MUI2.nsh"
 
 !define APPNAME "Streamix"
-!define VERSION "1.0.1"
+!define VERSION "1.0.2"
 !define PUBLISHER "Streamix"
 !define APPEXE "Streamix.exe"
 !define SOURCE "D:\Streamix\streamix_flutter\build\windows\x64\runner\Release"
@@ -33,7 +33,7 @@ SetCompressorDictSize 64
 
 !insertmacro MUI_LANGUAGE "English"
 
-VIProductVersion "1.0.1.0"
+VIProductVersion "1.0.2.0"
 VIAddVersionKey "ProductName" "${APPNAME}"
 VIAddVersionKey "FileDescription" "${APPNAME} installer"
 VIAddVersionKey "FileVersion" "${VERSION}"
