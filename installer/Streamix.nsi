@@ -2,7 +2,7 @@ Unicode true
 !include "MUI2.nsh"
 
 !define APPNAME "Streamix"
-!define VERSION "1.1.1"
+!define VERSION "1.1.2"
 !define PUBLISHER "Streamix"
 !define APPEXE "Streamix.exe"
 !define SOURCE "D:\Streamix\streamix_flutter\build\windows\x64\runner\Release"
@@ -33,7 +33,7 @@ SetCompressorDictSize 64
 
 !insertmacro MUI_LANGUAGE "English"
 
-VIProductVersion "1.1.1.0"
+VIProductVersion "1.1.2.0"
 VIAddVersionKey "ProductName" "${APPNAME}"
 VIAddVersionKey "FileDescription" "${APPNAME} installer"
 VIAddVersionKey "FileVersion" "${VERSION}"
@@ -43,6 +43,12 @@ VIAddVersionKey "LegalCopyright" "${PUBLISHER}"
 
 Section "Streamix" SecMain
   SectionIn RO
+  ; Stop a running copy first so its DLLs, exe and bundled extension runtime
+  ; (exthost\runtime\bin\java.exe) are not locked while files are replaced.
+  nsExec::ExecToLog 'taskkill /F /IM ${APPEXE} /T'
+  Pop $0
+  Sleep 600
+  RMDir /r "$INSTDIR\exthost"
   SetOutPath "$INSTDIR"
   File /r "${SOURCE}\*.*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
@@ -64,6 +70,9 @@ Section "Streamix" SecMain
 SectionEnd
 
 Section "Uninstall"
+  nsExec::ExecToLog 'taskkill /F /IM ${APPEXE} /T'
+  Pop $0
+  Sleep 400
   Delete "$DESKTOP\Streamix.lnk"
   Delete "$SMPROGRAMS\Streamix\Streamix.lnk"
   Delete "$SMPROGRAMS\Streamix\Uninstall Streamix.lnk"
