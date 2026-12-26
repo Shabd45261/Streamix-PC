@@ -2,7 +2,7 @@ Unicode true
 !include "MUI2.nsh"
 
 !define APPNAME "Streamix"
-!define VERSION "1.1.2"
+!define VERSION "1.1.3"
 !define PUBLISHER "Streamix"
 !define APPEXE "Streamix.exe"
 !define SOURCE "D:\Streamix\streamix_flutter\build\windows\x64\runner\Release"
@@ -33,7 +33,7 @@ SetCompressorDictSize 64
 
 !insertmacro MUI_LANGUAGE "English"
 
-VIProductVersion "1.1.2.0"
+VIProductVersion "1.1.3.0"
 VIAddVersionKey "ProductName" "${APPNAME}"
 VIAddVersionKey "FileDescription" "${APPNAME} installer"
 VIAddVersionKey "FileVersion" "${VERSION}"
@@ -80,4 +80,7 @@ Section "Uninstall"
   DeleteRegKey HKCU "${UNINSTKEY}"
   DeleteRegKey HKCU "Software\Streamix"
   RMDir /r "$INSTDIR"
+  MessageBox MB_YESNO|MB_ICONQUESTION "Also delete your Streamix app data?$\n$\nThis removes settings, profiles, watch history and installed extensions. Choose No to keep them for a future install." IDNO skipData
+  RMDir /r "$APPDATA\com.streamix\Streamix"
+skipData:
 SectionEnd

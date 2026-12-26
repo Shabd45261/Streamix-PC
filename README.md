@@ -1,9 +1,10 @@
 ﻿# Streamix PC
 
-Windows desktop build of Streamix, the three-profile media app. Version **1.1.2**.
+Windows desktop build of Streamix, the three-profile media app. Version **1.1.3** (build `1.1.3+288`).
 
 - Full source: https://github.com/Shabd45261/Streamix
 - Installer: `StreamixSetup.exe` - native NSIS installer; installs to `%LOCALAPPDATA%\Streamix`, creates desktop/Start Menu shortcuts, registers an uninstaller and starts the app. Script: `installer/Streamix.nsi`.
+- Uninstall keeps your settings by default and asks whether to also delete app data (%APPDATA%\com.streamix\Streamix).
 - Portable build: `Streamix-windows-latest.zip` - extract it and run `Streamix.exe`.
 - Windows runner configuration: `windows/` (includes the native `streamix/window` fullscreen channel in `windows/runner/flutter_window.*`)
 - Build helper: `windows/build_windows.ps1` (run from the full Flutter project)
