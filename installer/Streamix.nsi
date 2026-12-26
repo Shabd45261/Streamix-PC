@@ -1,8 +1,8 @@
-Unicode true
+﻿Unicode true
 !include "MUI2.nsh"
 
 !define APPNAME "Streamix"
-!define VERSION "1.1.3"
+!define VERSION "1.1.4"
 !define PUBLISHER "Streamix"
 !define APPEXE "Streamix.exe"
 !define SOURCE "D:\Streamix\streamix_flutter\build\windows\x64\runner\Release"
@@ -67,6 +67,12 @@ Section "Streamix" SecMain
   WriteRegStr HKCU "${UNINSTKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKCU "${UNINSTKEY}" "NoModify" 1
   WriteRegDWORD HKCU "${UNINSTKEY}" "NoRepair" 1
+
+  ; Register cloudstreamrepo:// links so browser/repo links can open Streamix.
+  WriteRegStr HKCU "Software\Classes\cloudstreamrepo" "" "URL:CloudStream Repository"
+  WriteRegStr HKCU "Software\Classes\cloudstreamrepo" "URL Protocol" ""
+  WriteRegStr HKCU "Software\Classes\cloudstreamrepo\DefaultIcon" "" '"$INSTDIR\${APPEXE}",0'
+  WriteRegStr HKCU "Software\Classes\cloudstreamrepo\shell\open\command" "" '"$INSTDIR\${APPEXE}" "%1"'
 SectionEnd
 
 Section "Uninstall"
@@ -79,6 +85,7 @@ Section "Uninstall"
   RMDir "$SMPROGRAMS\Streamix"
   DeleteRegKey HKCU "${UNINSTKEY}"
   DeleteRegKey HKCU "Software\Streamix"
+  DeleteRegKey HKCU "Software\Classes\cloudstreamrepo"
   RMDir /r "$INSTDIR"
   MessageBox MB_YESNO|MB_ICONQUESTION "Also delete your Streamix app data?$\n$\nThis removes settings, profiles, watch history and installed extensions. Choose No to keep them for a future install." IDNO skipData
   RMDir /r "$APPDATA\com.streamix\Streamix"
